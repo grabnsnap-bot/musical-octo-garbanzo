@@ -203,6 +203,9 @@ class InvoiceItem(BaseModel):
     unit_price: float = 0.0
     discount_percent: float = 0.0
     gst_percent: float = 18.0
+    cgst_percent: Optional[float] = None  # if None, derived from gst_percent (intrastate)
+    sgst_percent: Optional[float] = None  # if None, derived from gst_percent (intrastate)
+    igst_percent: Optional[float] = None  # if None, derived from gst_percent (interstate)
     taxable: bool = True
 
 
