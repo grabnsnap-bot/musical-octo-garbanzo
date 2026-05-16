@@ -27,8 +27,8 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: colors.textTertiary,
         tabBarStyle: {
           backgroundColor: "#fff",
-          borderTopColor: colors.borderLight,
-          borderTopWidth: 1,
+          borderTopColor: colors.yellow,
+          borderTopWidth: 3,
           paddingTop: 6,
           paddingBottom: 8,
           height: 64,

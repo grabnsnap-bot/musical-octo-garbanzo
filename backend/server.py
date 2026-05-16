@@ -1088,12 +1088,12 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
   body {{ font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; color:#0F172A; padding:0; font-size:9.5px; background:#fff; line-height:1.4; }}
   .page {{ page-break-after: avoid; page-break-inside: avoid; }}
   .header, .title-row, .grid2, .items, .totals, .words, .block, .footer {{ page-break-inside: avoid; }}
-  .accent-bar {{ height:4px; background:linear-gradient(90deg,#0369A1 0%,#06B6D4 55%,#FBBF24 100%); border-radius:2px; margin-bottom:10px; }}
-  .header {{ display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0369A1; padding-bottom:10px; margin-bottom:12px; gap:12px; }}
-  .company .name {{ font-size:18px; font-weight:800; color:#0369A1; letter-spacing:.2px; line-height:1.1; }}
-  .company .tag {{ color:#64748B; font-size:9px; margin-top:2px; }}
-  .company .meta {{ margin-top:4px; line-height:1.35; color:#334155; font-size:9px; }}
-  .logo {{ height:54px; max-width:130px; object-fit:contain; }}
+  .accent-bar {{ height:5px; background:linear-gradient(90deg,#0369A1 0%,#06B6D4 45%,#FBBF24 100%); border-radius:2px; margin-bottom:8px; }}
+  .header {{ display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0369A1; padding-bottom:8px; margin-bottom:10px; gap:12px; }}
+  .company .name {{ font-size:19px; font-weight:800; color:#0369A1; letter-spacing:.3px; line-height:1.1; }}
+  .company .tag {{ color:#92400E; font-size:9px; margin-top:2px; font-weight:600; background:#FEF3C7; display:inline-block; padding:1px 6px; border-radius:3px; }}
+  .company .meta {{ margin-top:5px; line-height:1.35; color:#334155; font-size:9px; }}
+  .logo {{ height:60px; max-width:140px; object-fit:contain; }}
   .title-row {{ display:flex; justify-content:space-between; align-items:center; }}
   .doc-title {{ font-size:15px; font-weight:800; color:#0F172A; letter-spacing:1.2px; background:#FEF3C7; padding:4px 10px; border-radius:4px; border-left:3px solid #FBBF24; }}
   .doc-meta {{ text-align:right; font-size:9px; color:#334155; }}
@@ -1133,6 +1133,7 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
 </head>
 <body>
   <div class='page'>
+    <div class='accent-bar'></div>
     <div class='header'>
       <div class='company' style='flex:1'>
         <div class='name'>{company.get('company_name','R A B Enterprises')}</div>
