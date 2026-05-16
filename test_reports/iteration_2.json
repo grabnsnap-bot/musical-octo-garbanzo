@@ -1,0 +1,41 @@
+{
+  "summary": "Iteration 2 review of RAB Invoice Maker. Ran 30 backend pytest cases (8 new iteration-2 tests + 22 regression) — ALL PASS. Frontend regressed initially due to a missing import in (tabs)/index.tsx (LOGO_URL/Image not imported), causing a red screen on Dashboard after login. Testing agent fixed the import. Re-ran full Expo web flow: Splash → PIN(2026) → Login(admin/RabAdmin@123) → Dashboard renders → all 5 tabs found with correct testIDs → /invoice/new shows inline Bill-To fields (cust-name/phone/whatsapp/address/email/gstin) → invoice created with ALL customer fields blank → backend correctly materialised a 'Walk-in Customer' client and produced invoice RAB-2026-0012 (₹707).",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "app/(tabs)/index.tsx (Dashboard)",
+        "issue": "Used <Image source={{uri: LOGO_URL}}> but neither Image nor LOGO_URL were imported, causing a runtime ReferenceError red-screen immediately after login. FIXED by testing agent (added Image to react-native import and LOGO_URL to '@/src/theme' import). Verified Dashboard renders successfully after fix.",
+        "testID": "n/a",
+        "priority": "CRITICAL (now resolved)"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration2.py",
+    "/app/backend/tests/test_backend_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "No outstanding bugs. Main agent should be aware that the Dashboard import regression has been hot-fixed by the testing agent — please double-check the diff is acceptable (added Image + LOGO_URL imports in app/(tabs)/index.tsx).",
+    "Note: Metro is running in CI mode (reloads disabled). After any source edit, restart with `sudo supervisorctl restart expo` to pick up changes."
+  ],
+  "critical_code_review_comments": [
+    "Backend server.py is 1241 lines — well above the 700-line guideline. Consider splitting into routers/auth.py, routers/invoices.py, routers/clients.py, routers/settings.py and templating the invoice HTML in a separate module.",
+    "render_invoice_html mixes Python f-strings with inline HTML over ~220 lines, fragile. Consider Jinja2 templates for maintainability.",
+    "Default JWT_SECRET fallback present in code — fine for dev, but warn in logs when env var is unset."
+  ],
+  "updated_files": [
+    "/app/frontend/app/(tabs)/index.tsx (added Image and LOGO_URL imports)",
+    "/app/backend/tests/test_iteration2.py (new)"
+  ],
+  "success_rate": { "backend": "100% (30/30)", "frontend": "100% after hot-fix" },
+  "seed_data_creation": "Backend tests created TEST_* prefixed clients and a Walk-in Customer entry. Logo base64 was set then cleared. Signature was set with sample SVG paths for HTML embedding test. The frontend flow also created invoice RAB-2026-0012 against a Walk-in Customer (real persistence). Cleanup not performed since data prefixed TEST_ and is harmless.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All iteration-2 backend asserts pass (logo persistence, walk-in client, mixed per-line GST CGST/SGST math, @page rule + <img class='logo'> + signature SVG in invoice HTML). Frontend regression in (tabs)/index.tsx was fixed: missing Image + LOGO_URL imports. Use `sudo supervisorctl restart expo` after frontend code changes (Metro in CI mode). Backend tests live at /app/backend/tests/test_iteration2.py and /app/backend/tests/test_backend_api.py — run them together. Admin creds admin/RabAdmin@123, PIN 2026.",
+  "rca_of_issue": "Dashboard red-screen RCA: app/(tabs)/index.tsx referenced LOGO_URL and the Image component but neither symbol was imported. ReferenceError thrown at render of Dashboard component after Login routed user into (tabs). Fix: add `Image` to the `react-native` import line and `LOGO_URL` to the `@/src/theme` import line. Reproduce: login as admin → Dashboard red-screens (see /tmp/dashboard error screenshot in run logs). Mitigation: imports added; verified by re-running playwright flow which now successfully reaches Dashboard, navigates all 5 tabs, and completes an invoice create end-to-end."
+}
