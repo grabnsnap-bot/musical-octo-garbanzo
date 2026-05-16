@@ -220,7 +220,6 @@ const styles = StyleSheet.create({
   hello: { color: colors.textSecondary, fontSize: 13 },
   brand: { fontSize: 22, fontWeight: "800", color: colors.textPrimary, marginTop: 2, letterSpacing: -0.3 },
   profileBtn: { padding: 4 },
-  headerLogo: { width: 48, height: 48 },
   card: {
     backgroundColor: colors.surfaceElevated,
     borderRadius: radius.lg,
@@ -229,7 +228,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderLight,
     ...shadows.sm,
   },
-  revenueCard: { marginBottom: spacing.base },
+  revenueCard: { marginBottom: spacing.base, borderLeftWidth: 4, borderLeftColor: colors.yellow },
   periodTabs: { flexDirection: "row", backgroundColor: colors.surface, borderRadius: radius.pill, padding: 4, marginBottom: spacing.base },
   periodTab: { flex: 1, paddingVertical: 8, borderRadius: radius.pill, alignItems: "center" },
   periodTabActive: { backgroundColor: colors.primary },

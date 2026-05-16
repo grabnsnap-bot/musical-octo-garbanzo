@@ -379,7 +379,7 @@ DEFAULT_COMPANY_SETTINGS = {
     "default_notes": "Thank you for choosing R A B Enterprises.",
     "default_gst_percent": 18.0,
     "default_state": "Karnataka",
-    "whatsapp_template": "Hello {client_name}, please find your invoice {invoice_number} from R A B Enterprises (Amount: ₹{grand_total}). Thank you!",
+    "whatsapp_template": "Namaste {client_name} 🙏\n\nThank you for choosing *R A B Enterprises* for your cleaning service.\n\nPlease find attached your tax invoice *{invoice_number}* for ₹{grand_total}.\n\nWe appreciate your business and look forward to serving you again.\n\n— Team RAB Enterprises",
 }
 
 
@@ -1082,18 +1082,20 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
 <!doctype html>
 <html><head><meta charset='utf-8'/>
 <style>
-  @page {{ size: A4; margin: 10mm 8mm; }}
+  @page {{ size: A4; margin: 10mm 9mm; }}
   * {{ box-sizing: border-box; }}
   html, body {{ margin:0; padding:0; }}
-  body {{ font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; color:#0F172A; padding:0; font-size:9.5px; background:#fff; line-height:1.35; }}
-  .page {{ page-break-after: avoid; }}
-  .header {{ display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0369A1; padding-bottom:8px; margin-bottom:10px; gap:10px; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; color:#0F172A; padding:0; font-size:9.5px; background:#fff; line-height:1.4; }}
+  .page {{ page-break-after: avoid; page-break-inside: avoid; }}
+  .header, .title-row, .grid2, .items, .totals, .words, .block, .footer {{ page-break-inside: avoid; }}
+  .accent-bar {{ height:4px; background:linear-gradient(90deg,#0369A1 0%,#06B6D4 55%,#FBBF24 100%); border-radius:2px; margin-bottom:10px; }}
+  .header {{ display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0369A1; padding-bottom:10px; margin-bottom:12px; gap:12px; }}
   .company .name {{ font-size:18px; font-weight:800; color:#0369A1; letter-spacing:.2px; line-height:1.1; }}
   .company .tag {{ color:#64748B; font-size:9px; margin-top:2px; }}
   .company .meta {{ margin-top:4px; line-height:1.35; color:#334155; font-size:9px; }}
   .logo {{ height:54px; max-width:130px; object-fit:contain; }}
   .title-row {{ display:flex; justify-content:space-between; align-items:center; }}
-  .doc-title {{ font-size:14px; font-weight:800; color:#0F172A; letter-spacing:1px; }}
+  .doc-title {{ font-size:15px; font-weight:800; color:#0F172A; letter-spacing:1.2px; background:#FEF3C7; padding:4px 10px; border-radius:4px; border-left:3px solid #FBBF24; }}
   .doc-meta {{ text-align:right; font-size:9px; color:#334155; }}
   .doc-meta .num {{ font-size:11px; font-weight:800; color:#0369A1; }}
   .grid2 {{ display:flex; gap:8px; margin:8px 0; }}
@@ -1101,8 +1103,9 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
   .block-title {{ font-size:8px; font-weight:700; letter-spacing:1px; color:#0369A1; text-transform:uppercase; margin-bottom:3px; }}
   .name-big {{ font-weight:700; font-size:11px; color:#0F172A; }}
   table.items {{ width:100%; border-collapse:collapse; margin-top:4px; font-size:9px; }}
-  table.items thead th {{ background:#F1F5F9; color:#0F172A; padding:5px 4px; text-align:left; font-size:8px; letter-spacing:.4px; text-transform:uppercase; border-bottom:1px solid #E2E8F0; }}
-  table.items tbody td {{ padding:5px 4px; border-bottom:1px solid #F1F5F9; vertical-align:top; }}
+  table.items thead th {{ background:#0369A1; color:#FFF; padding:7px 5px; text-align:left; font-size:8.5px; letter-spacing:.5px; text-transform:uppercase; }}
+  table.items tbody tr:nth-child(even) td {{ background:#F8FAFC; }}
+  table.items tbody td {{ padding:7px 5px; border-bottom:1px solid #F1F5F9; vertical-align:top; }}
   table.items td.r, table.items th.r {{ text-align:right; }}
   table.items td.c, table.items th.c {{ text-align:center; }}
   .item-name {{ font-weight:700; }}

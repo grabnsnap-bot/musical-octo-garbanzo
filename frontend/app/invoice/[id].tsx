@@ -6,6 +6,7 @@ import { Feather, Ionicons } from "@expo/vector-icons";
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
 import * as FileSystem from "expo-file-system/legacy";
+import * as Clipboard from "expo-clipboard";
 import { WebView } from "react-native-webview";
 import { api } from "@/src/api";
 import { StatusChip } from "@/src/components/StatusChip";
@@ -89,41 +90,42 @@ export default function InvoicePreview() {
     if (!invoice) return;
     const clientPhone = (invoice.client_snapshot?.whatsapp || invoice.client_snapshot?.phone || "").replace(/\D/g, "");
     const tmpl: string = invoice.company_snapshot?.whatsapp_template ||
-      "Hello {client_name}, please find your invoice {invoice_number} from R A B Enterprises (Amount: ₹{grand_total}). Thank you!";
+      "Namaste {client_name} 🙏\n\nThank you for choosing *R A B Enterprises*.\n\nPlease find attached your tax invoice *{invoice_number}* for ₹{grand_total}.\n\nWe appreciate your business and look forward to serving you again.\n\n— Team RAB Enterprises";
     const text = tmpl
-      .replace("{client_name}", invoice.client_snapshot?.name || "")
+      .replace("{client_name}", invoice.client_snapshot?.name || "there")
       .replace("{invoice_number}", invoice.invoice_number || "")
       .replace("{grand_total}", formatINR(invoice.grand_total).replace("₹", ""));
 
-    // 1) Open WhatsApp with prefilled text (user can then attach the saved PDF from share sheet)
-    const waUrl = clientPhone
-      ? `whatsapp://send?phone=${clientPhone}&text=${encodeURIComponent(text)}`
-      : `whatsapp://send?text=${encodeURIComponent(text)}`;
-    const webUrl = clientPhone
-      ? `https://wa.me/${clientPhone}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
-
-    // Generate the PDF and trigger share sheet — user can pick WhatsApp from share sheet to attach.
     setBusy("whatsapp");
     const uri = await generatePdf();
+    setBusy(null);
+
+    // Copy thank-you message to clipboard so user can paste into WhatsApp easily.
+    try { await Clipboard.setStringAsync(text); } catch { /* noop */ }
+
     if (uri && Platform.OS !== "web") {
       const ok = await Sharing.isAvailableAsync();
       if (ok) {
+        // Show share sheet so user can pick WhatsApp and attach the PDF.
+        // The thank-you note has been copied to clipboard — they just long-press to paste.
         await Sharing.shareAsync(uri, {
           mimeType: "application/pdf",
-          dialogTitle: "Share invoice via WhatsApp",
+          dialogTitle: "Share invoice on WhatsApp (thank-you note copied to clipboard — paste it)",
           UTI: "com.adobe.pdf",
         });
+        Alert.alert(
+          "Thank-you note copied! 📋",
+          clientPhone
+            ? "Pick WhatsApp from the share sheet to attach the invoice, then long-press to paste the thank-you message."
+            : "Pick WhatsApp from the share sheet to attach the invoice, then long-press in the chat to paste the thank-you message.",
+        );
       }
-    }
-    setBusy(null);
-
-    // Also open WhatsApp with the prefilled message
-    try {
-      const supported = await Linking.canOpenURL(waUrl);
-      await Linking.openURL(supported ? waUrl : webUrl);
-    } catch {
-      await Linking.openURL(webUrl).catch(() => {});
+    } else if (Platform.OS === "web") {
+      // Fallback for web: open WhatsApp web with the text
+      const webUrl = clientPhone
+        ? `https://wa.me/${clientPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      Linking.openURL(webUrl).catch(() => {});
     }
 
     try { await api.logShare(id!, { channel: "whatsapp", message: text, to: clientPhone }); } catch { /* noop */ }
