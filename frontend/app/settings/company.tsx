@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, TextInput, KeyboardAvoidingView, Platform, Image } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, TextInput, KeyboardAvoidingView, Platform, Image, Switch } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Feather, Ionicons } from "@expo/vector-icons";
@@ -121,6 +121,23 @@ export default function CompanySettings() {
             <Field testID="company-default-notes" label="Default Notes" value={form.default_notes} onChangeText={(v: string) => upd("default_notes", v)} multiline />
             <Field testID="company-default-terms" label="Default Terms" value={form.default_terms} onChangeText={(v: string) => upd("default_terms", v)} multiline />
           </Group>
+          <Group title="Google Review CTA (printed on invoice)">
+            <View style={[styles.switchRow]}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.label}>Show review banner</Text>
+                <Text style={{ color: colors.textTertiary, fontSize: 11, marginTop: 2 }}>Adds a yellow CTA + QR + your link at the bottom of every invoice</Text>
+              </View>
+              <Switch
+                testID="review-show-switch"
+                value={!!form.review_show}
+                onValueChange={(v) => upd("review_show", v)}
+                trackColor={{ false: colors.border, true: colors.yellow }}
+                thumbColor="#fff"
+              />
+            </View>
+            <Field testID="company-review-url" label="Google Review URL" value={form.review_url} onChangeText={(v: string) => upd("review_url", v)} placeholder="https://g.page/r/..." autoCapitalize="none" />
+            <Field testID="company-review-incentive" label="Incentive Note (small print on invoice)" value={form.review_incentive_text} onChangeText={(v: string) => upd("review_incentive_text", v)} multiline placeholder="e.g. Get 5% off on your next invoice when you leave us a Google review!" />
+          </Group>
         </ScrollView>
         <View style={styles.footer}>
           <TouchableOpacity testID="save-company-btn" disabled={saving} onPress={save} style={[styles.btn, saving && { opacity: 0.7 }]} activeOpacity={0.85}>
@@ -169,4 +186,5 @@ const styles = StyleSheet.create({
   logoPreview: { width: 80, height: 80, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   logoUploadBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.md, backgroundColor: colors.primaryLight, borderWidth: 1, borderColor: colors.primary + "30" },
   logoUploadText: { color: colors.primary, fontWeight: "700", fontSize: 13 },
+  switchRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 4 },
 });

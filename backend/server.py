@@ -18,6 +18,9 @@ from typing import Any, Dict, List, Optional
 
 import bcrypt
 import jwt
+import qrcode
+import base64
+from io import BytesIO
 from dotenv import load_dotenv
 from fastapi import (
     APIRouter,
@@ -380,6 +383,9 @@ DEFAULT_COMPANY_SETTINGS = {
     "default_gst_percent": 18.0,
     "default_state": "Karnataka",
     "whatsapp_template": "Namaste {client_name} 🙏\n\nThank you for choosing *R A B Enterprises* for your cleaning service.\n\nPlease find attached your tax invoice *{invoice_number}* for ₹{grand_total}.\n\nWe appreciate your business and look forward to serving you again.\n\n— Team RAB Enterprises",
+    "review_url": "https://g.page/r/CcYBIpbuYoWCEAI/review",
+    "review_incentive_text": "Loved our service? Leave a Google review and get 5% off your next invoice!",
+    "review_show": True,
 }
 
 
@@ -399,6 +405,13 @@ async def seed_defaults():
     if not await db.settings.find_one({"_key": "company"}):
         await db.settings.insert_one({"_key": "company", **DEFAULT_COMPANY_SETTINGS})
         logger.info("Seeded default company settings")
+    else:
+        # Backfill any new defaults missing on existing settings doc
+        existing = await db.settings.find_one({"_key": "company"}) or {}
+        missing = {k: v for k, v in DEFAULT_COMPANY_SETTINGS.items() if k not in existing}
+        if missing:
+            await db.settings.update_one({"_key": "company"}, {"$set": missing})
+            logger.info("Backfilled missing settings keys: %s", list(missing.keys()))
 
     if await db.services.count_documents({}) == 0:
         for s in DEFAULT_SERVICES:
@@ -1002,6 +1015,21 @@ def _fmt_inr(n: float) -> str:
     return ("-" if neg else "") + integer + "." + decimal
 
 
+def _qr_base64(url: str, box_size: int = 6) -> str:
+    """Generate a base64 PNG data-URL for a QR code pointing to `url`."""
+    try:
+        qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=box_size, border=2)
+        qr.add_data(url)
+        qr.make(fit=True)
+        img = qr.make_image(fill_color="#0F172A", back_color="#FFFFFF")
+        buf = BytesIO()
+        img.save(buf, format="PNG")
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception as e:
+        logger.warning("QR generation failed for %s: %s", url, e)
+        return ""
+
+
 def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]) -> str:
     company = inv.get("company_snapshot") or {}
     client_s = inv.get("client_snapshot") or {}
@@ -1078,6 +1106,28 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
         </div>
         """
 
+    # Review CTA banner — big tappable link + QR + incentive
+    review_html = ""
+    review_url = (company.get("review_url") or "").strip()
+    review_show = company.get("review_show", True)
+    if review_url and review_show:
+        review_incentive = company.get("review_incentive_text") or "Loved our service? Leave a Google review and get 5% off your next invoice!"
+        qr_data = _qr_base64(review_url, box_size=5)
+        qr_block = (
+            f"<div><div class='review-qr'><img src='{qr_data}'/></div>"
+            f"<div class='review-qr-label'>Scan to Review</div></div>"
+        ) if qr_data else ""
+        review_html = f"""
+        <div class='review'>
+          <div class='review-text'>
+            <div class='review-headline'>⭐ Rate your experience <span class='stars'>★★★★★</span></div>
+            <a class='review-url' href='{review_url}'>{review_url}</a>
+            <div class='review-incentive'>{review_incentive}</div>
+          </div>
+          {qr_block}
+        </div>
+        """
+
     html = f"""
 <!doctype html>
 <html><head><meta charset='utf-8'/>
@@ -1129,6 +1179,15 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
   .signature .label {{ font-size:8px; color:#64748B; margin-top:2px; }}
   .signature .for-co {{ font-weight:700; color:#0F172A; font-size:9px; }}
   .small {{ font-size:8.5px; color:#334155; }}
+  .review {{ margin-top:8px; background:linear-gradient(135deg,#FEF3C7 0%,#FDE68A 100%); border:2px solid #FBBF24; border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:12px; page-break-inside:avoid; }}
+  .review-text {{ flex:1; }}
+  .review-headline {{ font-size:13px; font-weight:800; color:#92400E; letter-spacing:.2px; margin-bottom:3px; }}
+  .review-headline .stars {{ color:#F59E0B; letter-spacing:1px; }}
+  .review-url {{ display:block; font-size:14px; font-weight:800; color:#0369A1; text-decoration:underline; word-break:break-all; margin-top:4px; line-height:1.15; }}
+  .review-incentive {{ font-size:8px; color:#78350F; margin-top:4px; font-style:italic; line-height:1.3; }}
+  .review-qr {{ width:72px; height:72px; border:2px solid #FBBF24; border-radius:6px; background:#fff; padding:3px; flex-shrink:0; }}
+  .review-qr img {{ width:100%; height:100%; display:block; }}
+  .review-qr-label {{ text-align:center; font-size:7px; font-weight:700; color:#92400E; margin-top:2px; text-transform:uppercase; letter-spacing:.4px; }}
 </style>
 </head>
 <body>
@@ -1210,6 +1269,7 @@ def render_invoice_html(inv: Dict[str, Any], signature: Optional[Dict[str, Any]]
 
     {('<div class="block"><div class="block-title">Notes</div><div class="small">' + (inv.get('notes','') or company.get('default_notes','')) + '</div></div>') if (inv.get('notes') or company.get('default_notes')) else ''}
     {bank_html}
+    {review_html}
 
     <div class='footer'>
       <div class='footer-terms'>

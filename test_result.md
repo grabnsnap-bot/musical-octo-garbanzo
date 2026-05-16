@@ -139,6 +139,17 @@ backend:
       - working: true
         agent: "testing"
         comment: "Verified with 2 items (12% and 18% GST), 5% overall discount, round_off_enabled=true. Intrastate result: cgst_total=1395.96, sgst_total=1395.96, igst_total=0, grand_total=18934 (integer, round-off active). Interstate result: cgst_total=0, sgst_total=0, igst_total=2791.92. Math matches expected per-item GST split."
+  - task: "Google Review CTA banner in invoice HTML (review_url/review_incentive_text/review_show)"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Regression run via /app/backend_review_test.py — 13/13 assertions PASS. (1) GET /api/settings returns review_url='https://g.page/r/CcYBIpbuYoWCEAI/review', review_incentive_text contains '5% off', review_show=true (backfill confirmed in backend startup log: 'Backfilled missing settings keys: [\"review_url\", \"review_incentive_text\", \"review_show\"]'). (2) PUT /api/settings updating review_incentive_text to 'TEST INCENTIVE — get 7% off' echoed correctly; restored afterwards. (3) Fresh client + invoice (1 item, intrastate, ₹4999 base, GST 18, round_off on → grand_total=5899) → GET /api/invoices/{id}/html contains ALL required substrings: class='review', https://g.page/r/CcYBIpbuYoWCEAI/review, data:image/png;base64 (QR inline), 'Scan to Review', '5% off', and the ★★★★★ stars. (4) After PUT review_show=false, newly created invoice HTML correctly omits the review banner (class='review' absent). (5) review_show restored to true and final settings GET confirms all three fields back to defaults."
   - task: "WhatsApp template stored in company settings (thank-you note)"
     implemented: true
     working: true
@@ -247,4 +258,4 @@ agent_communication:
   - agent: "testing"
     message: "Backend tested via /app/backend_test.py against EXPO_PUBLIC_BACKEND_URL+/api. All 12 assertions passed: PIN verify, admin login, settings whatsapp_template contains 'thank you', client creation, intrastate invoice (cgst=1395.96, sgst=1395.96, igst=0, grand_total=18934 integer round-off), interstate invoice (igst=2791.92, cgst=sgst=0), invoice HTML contains @page A4, page-break-inside: avoid, TAX INVOICE, R A B Enterprises, Authorized Signatory and the invoice number, signature save embeds <svg> in subsequent HTML, dashboard stats returns all required keys. No critical issues found."
   - agent: "testing"
-    message: "Frontend E2E test passed on mobile viewport 390x844. PIN gate (auto-submit on 4 digits), admin login, dashboard period tabs + quick-create-invoice, invoice builder with editable per-item GST (item-gst-0 set to 12), interstate toggle, overall discount (grand total ₹1,378 → ₹1,309), create-invoice-final-btn → /invoice/<uuid> preview with RAB-2026-0017, status chips, Share on WhatsApp / Download / Share buttons all functional. No console errors. Signature screen was skipped because admin already had a saved signature from prior tests (correct behavior). Note: On web, the WebView in the preview shows a placeholder ('Tap Download / Share below...') rather than the rendered HTML invoice — this is the intended web fallback (expo-print/HTML render is native-only); backend HTML rendering is verified separately. WhatsApp share opens wa.me URL on web without crashing."
+    message: "Google Review CTA banner regression complete via /app/backend_review_test.py — 13/13 PASS. Confirmed: GET /api/settings exposes review_url='https://g.page/r/CcYBIpbuYoWCEAI/review', review_incentive_text (contains '5% off'), review_show=true (backfilled at startup). PUT /api/settings cleanly updates and restores review_incentive_text. Fresh invoice HTML embeds the full banner: class='review' block, the exact review URL, an inline data:image/png;base64 QR, 'Scan to Review' label, '5% off' incentive copy, and the ★★★★★ stars. Toggling review_show=false hides the banner on newly created invoices (snapshot-based, as expected). All settings restored to defaults post-test. No regressions in auth/invoice creation."
