@@ -1,0 +1,316 @@
+{
+  "brand": {
+    "name": "R A B Enterprises",
+    "app_name": "RAB Invoice Maker",
+    "logo_url": "https://rabenterprises.in/logo.png",
+    "services": [
+      "Home Deep Cleaning",
+      "Kitchen Deep Cleaning",
+      "Bathroom Deep Cleaning",
+      "Sofa Dry Cleaning",
+      "Carpet Cleaning",
+      "Mattress Cleaning",
+      "Pest Control Services"
+    ]
+  },
+  "theme": {
+    "mode": "light",
+    "archetype": "1 (Organic & Earthy / Trust) mixed with 4 (Swiss / Clean)",
+    "description": "Premium, elegant, mobile-first light theme. Focus on pure whites, spaciousness, and refined cyan/blue brand accents representing cleanliness, trust, and professional finance."
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surface_elevated": "#FFFFFF",
+    "primary": "#0369A1",
+    "primary_light": "#E0F2FE",
+    "primary_dark": "#075985",
+    "accent": "#06B6D4",
+    "text_primary": "#0F172A",
+    "text_secondary": "#64748B",
+    "text_tertiary": "#94A3B8",
+    "border": "#E2E8F0",
+    "border_light": "#F1F5F9",
+    "success": "#10B981",
+    "success_bg": "#D1FAE5",
+    "warning": "#F59E0B",
+    "warning_bg": "#FEF3C7",
+    "error": "#EF4444",
+    "error_bg": "#FEE2E2"
+  },
+  "typography": {
+    "font_family_headings": "PlusJakartaSans",
+    "font_family_body": "PlusJakartaSans",
+    "rules": {
+      "h1": { "fontSize": 32, "fontWeight": "700", "lineHeight": 40, "letterSpacing": -0.5, "color": "#0F172A" },
+      "h2": { "fontSize": 24, "fontWeight": "700", "lineHeight": 32, "letterSpacing": -0.3, "color": "#0F172A" },
+      "h3": { "fontSize": 20, "fontWeight": "600", "lineHeight": 28, "color": "#0F172A" },
+      "h4": { "fontSize": 18, "fontWeight": "600", "lineHeight": 24, "color": "#0F172A" },
+      "body_lg": { "fontSize": 16, "fontWeight": "400", "lineHeight": 24, "color": "#0F172A" },
+      "body": { "fontSize": 14, "fontWeight": "400", "lineHeight": 20, "color": "#64748B" },
+      "body_sm": { "fontSize": 12, "fontWeight": "500", "lineHeight": 16, "color": "#64748B" },
+      "overline": { "fontSize": 10, "fontWeight": "700", "letterSpacing": 1.2, "textTransform": "uppercase", "color": "#94A3B8" },
+      "button": { "fontSize": 16, "fontWeight": "600", "letterSpacing": 0.2 }
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48,
+    "safe_area_bottom": 24,
+    "layout_padding": 20
+  },
+  "shadows": {
+    "sm": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 2 },
+      "shadowOpacity": 0.04,
+      "shadowRadius": 8,
+      "elevation": 2
+    },
+    "md": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.06,
+      "shadowRadius": 16,
+      "elevation": 4
+    },
+    "lg": {
+      "shadowColor": "#0369A1",
+      "shadowOffset": { "width": 0, "height": 8 },
+      "shadowOpacity": 0.08,
+      "shadowRadius": 24,
+      "elevation": 8
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "backgroundColor": "#0369A1",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "secondary": {
+        "backgroundColor": "#E0F2FE",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "outline": {
+        "backgroundColor": "transparent",
+        "borderWidth": 1.5,
+        "borderColor": "#E2E8F0",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center"
+      }
+    },
+    "card": {
+      "default": {
+        "backgroundColor": "#FFFFFF",
+        "borderRadius": 16,
+        "padding": 20,
+        "borderWidth": 1,
+        "borderColor": "#F1F5F9"
+      }
+    },
+    "input": {
+      "default": {
+        "backgroundColor": "#F8FAFC",
+        "borderWidth": 1,
+        "borderColor": "#E2E8F0",
+        "borderRadius": 12,
+        "paddingHorizontal": 16,
+        "paddingVertical": 14,
+        "fontSize": 16,
+        "color": "#0F172A"
+      },
+      "focused": {
+        "borderColor": "#0369A1",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "status_chip": {
+      "paid": {
+        "backgroundColor": "#D1FAE5",
+        "color": "#065F46",
+        "borderRadius": 24,
+        "paddingVertical": 4,
+        "paddingHorizontal": 12
+      },
+      "pending": {
+        "backgroundColor": "#FEF3C7",
+        "color": "#92400E",
+        "borderRadius": 24,
+        "paddingVertical": 4,
+        "paddingHorizontal": 12
+      }
+    }
+  },
+  "screens": {
+    "splash": {
+      "layout": "Full screen",
+      "elements": [
+        "Abstract subtle cyan/white background (splash_background)",
+        "Centered RAB Enterprises Logo (large)",
+        "App Name: 'RAB Invoice Maker' in PlusJakartaSans bold below logo"
+      ]
+    },
+    "pin_gate": {
+      "layout": "Centered content",
+      "elements": [
+        "Greeting ('Enter Secret PIN')",
+        "4 minimalist hollow dots that fill with #0369A1 upon input",
+        "Custom large numeric keypad with circular tap areas",
+        "Subtle biometric icon (optional)"
+      ]
+    },
+    "login": {
+      "layout": "Standard form with safe area padding",
+      "elements": [
+        "Company Logo",
+        "Heading: 'Admin Login'",
+        "Inputs: Username, Password (with toggle visibility)",
+        "Primary Button: 'Secure Login'"
+      ]
+    },
+    "signature_setup": {
+      "layout": "Card-based",
+      "elements": [
+        "Heading: 'Setup Digital Signature'",
+        "Drawing canvas with subtle grid background (signature_pad_bg)",
+        "Actions: 'Clear', 'Save Signature'",
+        "Alternative: 'Upload Image' button"
+      ]
+    },
+    "dashboard": {
+      "layout": "ScrollView + Bottom Tab Navigation",
+      "elements": [
+        "Header: Greeting + Date + Profile icon",
+        "Revenue Card: 'Today', 'Week', 'Month' toggle with large typography",
+        "Mini Chart (react-native-svg) inside the Revenue Card",
+        "Quick Actions Row: 2 buttons (Add Invoice, Add Client)",
+        "Recent Invoices List: Client name, Amount, Status Chip"
+      ]
+    },
+    "clients": {
+      "layout": "List View",
+      "elements": [
+        "Sticky Search Bar",
+        "Client Cards: Name, Phone, GSTIN",
+        "Floating Action Button (FAB) for 'Add Client'",
+        "Detail View: Client info + Invoice History"
+      ]
+    },
+    "services": {
+      "layout": "List View",
+      "elements": [
+        "Preloaded Services List",
+        "Each Item: Service Name, Base Price, GST%, SAC Code",
+        "Switch component to toggle Active/Inactive"
+      ]
+    },
+    "invoice_builder": {
+      "layout": "Multi-step or long ScrollView",
+      "elements": [
+        "Section 1: Select/Add Client (BottomSheet picker)",
+        "Section 2: Add Line Items (Service, Qty, Rate, Discount)",
+        "Section 3: Tax split (CGST+SGST or IGST toggle)",
+        "Section 4: Notes & Terms",
+        "Sticky Bottom Bar: Total Amount + 'Preview PDF' button"
+      ]
+    },
+    "invoice_preview": {
+      "layout": "Full screen View",
+      "elements": [
+        "Webview or PDF preview component rendering the Indian GST Invoice",
+        "Floating share actions over the preview",
+        "Primary Button: 'Share via WhatsApp'",
+        "Secondary Button: 'Download PDF'"
+      ]
+    },
+    "reports": {
+      "layout": "ScrollView",
+      "elements": [
+        "Date Range Picker (BottomSheet)",
+        "Revenue Charts (Bar/Line via react-native-svg)",
+        "Top Clients List",
+        "Top Services List",
+        "'Export to CSV' outline button"
+      ]
+    },
+    "settings": {
+      "layout": "Grouped List View",
+      "elements": [
+        "Company Profile (GSTIN, Address)",
+        "Bank Details (Account No, IFSC)",
+        "Invoice Preferences (Prefix, Sequence, Default Tax)",
+        "Manage Signature",
+        "WhatsApp Message Template Editor",
+        "Logout Button (Error red text)"
+      ]
+    }
+  },
+  "iconography": {
+    "library": "@expo/vector-icons (Feather or Ionicons)",
+    "rules": [
+      "Use line-art icons, stroke width 1.5 or 2",
+      "Size 24px for standard UI elements",
+      "Size 28px for Bottom Tab navigation",
+      "Icon color must match text_primary or primary accent",
+      "Never use emojis as icons"
+    ]
+  },
+  "animations": {
+    "library": "react-native-reanimated",
+    "rules": [
+      "Page transitions: Smooth slide in from right (Stack navigation default)",
+      "Bottom Tabs: Subtle scale and color shift on active state",
+      "Buttons: Scale down to 0.98 on press (with TouchableOpacity activeOpacity 0.8)",
+      "Success states (like Invoice Generated): Lottie or Reanimated checkmark pop"
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "category": "splash_screen",
+        "url": "https://static.prod-images.emergentagent.com/jobs/4a21755d-5cb8-46f0-be60-3b9d580b85af/images/04db56663364756a5eaf8a5cf9ead9df88afa7264e5bf91c3cb3da4b50071510.png",
+        "description": "Minimalist abstract background with soft cyan/blue gradients"
+      },
+      {
+        "category": "signature_pad",
+        "url": "https://static.prod-images.emergentagent.com/jobs/4a21755d-5cb8-46f0-be60-3b9d580b85af/images/ce6c1931e1d35802e6df8b11df281a11df1d0384715d531ea4f0f58528d8ddcb.png",
+        "description": "Subtle grid on a soft white background for the signature canvas"
+      },
+      {
+        "category": "service_thumbnail_1",
+        "url": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwaG91c2UlMjBjbGVhbmluZ3xlbnwwfHx8fDE3Nzg5NDE3NDB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Premium cleaning reference image"
+      },
+      {
+        "category": "service_thumbnail_2",
+        "url": "https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwaG91c2UlMjBjbGVhbmluZ3xlbnwwfHx8fDE3Nzg5NDE3NDB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Floor cleaning reference image"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Ensure the application strictly uses React Native Expo and React Native components (`View`, `Text`, `TouchableOpacity`, `ScrollView`, etc.). HTML tags like `div` or `span` are strictly forbidden.",
+    "Use standard `StyleSheet.create` for styling.",
+    "RAB Enterprises logo must be fetched from `https://rabenterprises.in/logo.png`.",
+    "Use `@expo/vector-icons` (preferably Feather or Ionicons) for all icons.",
+    "All interactive elements and key text nodes must have `testID` (React Native's equivalent of `data-testid`) formatted in kebab-case, e.g., `testID=\"login-submit-button\"`.",
+    "Follow the mobile-first approach. Ensure touch targets are at least 44x44 points.",
+    "Do not use dark mode defaults; enforce the premium light mode theme specified.",
+    "For the Indian GST PDF generation, use `expo-print` or `react-native-html-to-pdf` to convert an HTML invoice template into a PDF."
+  ]
+}
